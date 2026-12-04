@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Discover More · Beneath the Bones</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/museum.css" />
+  <link rel="stylesheet" href="css/page4.css" />
+</head>
+<body>
+  <nav class="site-nav">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="page1.html" class="nav-link">See</a>
+    <a href="page2.html" class="nav-link">Hear</a>
+    <a href="page3.html" class="nav-link">Feel</a>
+    <a href="page4.html" class="nav-link active">Discover More</a>
+  </nav>
+
+  <main class="discover-page">
+    <header class="discover-heading">
+      <p class="discover-kicker">LIFE BENEATH THE SURFACE</p>
+      <h1>Discover More</h1>
+      <p>Meet more remarkable animals that share the ocean with the blue whale.</p>
+    </header>
+
+    <section class="animal-explorer" aria-labelledby="animalTitle">
+      <div class="animal-picker">
+        <label for="animalSelect">Choose an ocean animal</label>
+        <select id="animalSelect" aria-describedby="modelNotice">
+          <option value="dolphin">Dolphin</option>
+          <option value="turtle">Sea Turtle</option>
+          <option value="manta">Manta Ray</option>
+        </select>
+      </div>
+
+      <h2 id="animalTitle">Dolphin</h2>
+      <p class="animal-scientific" id="animalScientific">A highly social marine mammal</p>
+
+      <div class="animal-viewer-wrap">
+        <model-viewer id="animalViewer" src="assets/models/dolphin.glb" alt="3D model of a dolphin" camera-controls auto-rotate auto-rotate-delay="1200" rotation-per-second="8deg" environment-image="neutral" shadow-intensity="0.6" exposure="0.9" camera-orbit="0deg 75deg 130%">
+          <div slot="poster" class="animal-poster"><span>Preparing the 3D exhibit…</span></div>
+        </model-viewer>
+        <p class="viewer-tip">Move your cursor or hand to rotate · Pinch to zoom</p>
+      </div>
+
+      <p class="model-notice" id="modelNotice" role="status">Add the dolphin model at <code>assets/models/dolphin.glb</code> to display it.</p>
+      <p class="animal-description" id="animalDescription">Dolphins are intelligent, social marine mammals. They use sound to communicate and navigate, and often live in groups called pods.</p>
+    </section>
+    <a class="return-link" href="page3.html">← Return to Feel</a>
+  </main>
+
+  <script src="js/page4.js"></script>
+  <script type="module" src="js/hand-gestures.js"></script>
+  <script>
+    const nav = document.querySelector('.site-nav');
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+      const current = window.scrollY;
+      nav.classList.toggle('nav-hidden', current > lastScroll && current > 80);
+      lastScroll = current;
+    });
+  </script>
+</body>
+</html>
