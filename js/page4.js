@@ -1,27 +1,18 @@
 const animals = {
   dolphin: {
     name: 'Dolphin', scientific: 'A highly social marine mammal', model: 'assets/models/dolphin.glb',
-    sections: [
-      ['Meet the dolphin', 'Dolphins are toothed whales and air-breathing marine mammals. Their streamlined bodies, powerful tails, and pectoral flippers help them travel efficiently through the sea. They use clicks and whistles to communicate, navigate, and locate prey through echolocation. Many species live in social groups called pods.'],
-      ['Dolphins of Sri Lanka', 'Sri Lankan waters host several dolphin species. Spinner dolphins are especially familiar in offshore sightings, while bottlenose, striped, and Risso’s dolphins have also been documented. Species presence varies with location, season, and sea conditions, so a sighting is never guaranteed.'],
-      ['Where they are found', 'Dolphins are seen around the island’s coast, including the Kalpitiya area in the northwest, the southern coast, and the waters off Trincomalee in the east. Trincomalee Bay and nearby offshore waters provide varied habitats, from sheltered shallow bays to deep water close to shore. Responsible viewing keeps a respectful distance and avoids disturbing the animals.']
-    ]
+    heading: 'Dolphins of Sri Lanka: Guardians of Our Waters',
+    description: 'Dolphins are highly intelligent marine mammals vital to maintaining the health and balance of ocean ecosystems. Sri Lanka’s unique geographic location and deep coastal trenches attract a remarkable diversity of cetaceans, hosting populations of spinner, bottlenose, striped, and spotted dolphins. Often seen gliding alongside boats in pods, Sri Lankan dolphins showcase the rich marine biodiversity of the Indian Ocean. Protecting these animals and practicing responsible, eco-friendly dolphin watching helps preserve their natural habitat.'
   },
   turtle: {
     name: 'Sea Turtle', scientific: 'An ancient traveller of the sea', model: 'assets/models/sea-turtle.glb',
-    sections: [
-      ['Built for ocean journeys', 'Sea turtles are reptiles that breathe air but spend most of their lives at sea. Their flattened, streamlined shells and strong flippers help them travel long distances. Depending on the species, they feed on seagrass, jellyfish, sponges, or other marine life. Females come ashore to lay eggs in sandy nests.'],
-      ['Turtles of Sri Lanka', 'Five species nest on Sri Lankan beaches: green, olive ridley, hawksbill, loggerhead, and leatherback turtles. They differ in size, diet, and nesting patterns. Green turtles are often associated with seagrass feeding grounds, while leatherbacks are the largest sea turtles and have a specialised diet centred on jellyfish.'],
-      ['Coasts and nesting places', 'Nesting beaches occur around the island, with important sites along the western, southern, and southeastern coasts. Rekawa, Kosgoda, and beaches near Tangalle are among the locations associated with nesting and conservation work. Nesting activity is seasonal; artificial lights, disturbance, litter, and changes to beaches can put eggs and hatchlings at risk.']
-    ]
+    heading: 'Sea Turtles of Sri Lanka: Protecting Ancient Mariners',
+    description: 'Sea turtles play a crucial role in keeping marine ecosystems healthy, including maintaining seagrass beds and coral reefs. Sri Lanka’s coastline is a significant habitat where five species—the green, olive ridley, hawksbill, loggerhead, and leatherback—come ashore to nest. Facing threats such as habitat loss and ocean pollution, these reptiles benefit from effective local conservation and responsible coastal tourism. Supporting ethical turtle-watching practices helps protect them and preserve Sri Lanka’s coastal heritage.'
   },
   manta: {
     name: 'Manta Ray', scientific: 'The ocean’s graceful giant', model: 'assets/models/manta-ray.glb',
-    sections: [
-      ['Meet the manta ray', 'Manta rays are large, flattened rays with broad triangular pectoral fins and distinctive paired lobes beside the mouth. They are filter feeders, swimming with their mouths open to collect tiny plankton and other small organisms. Their graceful movements and large size make them among the ocean’s most recognisable rays.'],
-      ['Mantas in Sri Lankan waters', 'Research and fisheries records document oceanic manta rays and other mobulid rays in Sri Lankan waters. These animals move through the open ocean, and information about local movements and population patterns remains limited. Encounters depend on season, location, and ocean conditions.'],
-      ['Where and when to look', 'Manta rays have been reported around Sri Lanka’s coast, with fisheries observations describing seasonal changes between western and eastern waters. Such records do not guarantee sightings at any particular site. Mantas face pressure from accidental capture in fishing gear, so responsible wildlife tourism and careful fisheries monitoring matter for their conservation.']
-    }
+    heading: 'Manta Rays of Sri Lanka: Gentle Giants of the Deep',
+    description: 'Manta rays are peaceful filter-feeders with large brains for fish, making them remarkably capable marine animals. Oceanic manta rays are recorded in Sri Lankan waters, where seasonal changes in their occurrence have been reported along the west and east coasts. They feed on plankton and travel through open water, but local movements and feeding locations are still not fully understood. Mantas reproduce slowly and face risks from fishing bycatch, so research and responsible conservation are important for protecting them.'
   }
 };
 
@@ -33,25 +24,28 @@ const infoSections = document.getElementById('animalInfoSections');
 function showAnimal(key) {
   const animal = animals[key];
   viewer.pause();
-  viewer.src = animal.model;
+  viewer.setAttribute('src', animal.model);
   viewer.alt = `3D model of a ${animal.name.toLowerCase()}`;
   document.getElementById('animalTitle').textContent = animal.name;
   document.getElementById('animalScientific').textContent = animal.scientific;
-  infoSections.replaceChildren(...animal.sections.map(([heading, text]) => {
+  infoSections.replaceChildren((() => {
     const section = document.createElement('section');
     section.className = 'animal-info-section';
     const title = document.createElement('h3');
-    title.textContent = heading;
+    title.textContent = animal.heading;
     const paragraph = document.createElement('p');
-    paragraph.textContent = text;
+    paragraph.textContent = animal.description;
     section.append(title, paragraph);
     return section;
-  }));
-  notice.innerHTML = `Add the ${animal.name.toLowerCase()} model at <code>${animal.model}</code> to display it.`;
+  })());
+  notice.innerHTML = `Loading ${animal.name.toLowerCase()} model…`;
   notice.hidden = false;
-  viewer.addEventListener('load', () => { notice.hidden = true; }, { once: true });
-  viewer.addEventListener('error', () => { notice.hidden = false; }, { once: true });
 }
 
 select.addEventListener('change', () => showAnimal(select.value));
 showAnimal(select.value);
+viewer.addEventListener('load', () => { notice.hidden = true; });
+viewer.addEventListener('error', () => {
+  notice.innerHTML = `Could not load <code>${viewer.getAttribute('src')}</code>. Check that the GLB file exists and is a valid model.`;
+  notice.hidden = false;
+});
