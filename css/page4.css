@@ -1,29 +1,43 @@
 body { min-height: 100vh; }
-.discover-page { width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: 120px 0 72px; }
+.discover-page { width: min(1440px, calc(100% - 40px)); margin: 0 auto; padding: 140px 0 72px; }
 .discover-heading { text-align: center; margin: 0 auto 34px; }
 .discover-kicker { color: var(--gold); font: 600 12px 'Source Sans 3', sans-serif; letter-spacing: .24em; }
-.discover-heading h1 { margin: 12px 0; color: var(--text-primary); font: 400 clamp(42px, 8vw, 76px) 'Libre Caslon Display', serif; }
-.discover-heading > p:last-child { color: var(--text-muted); font: italic 22px 'Cormorant Garamond', serif; }
-.animal-explorer { padding: clamp(20px, 4vw, 44px); border: 1px solid var(--gold-dim); background: rgba(6, 29, 47, .82); text-align: center; }
-.animal-picker { display: flex; justify-content: flex-end; align-items: center; gap: 12px; color: var(--text-muted); font: 600 14px 'Source Sans 3', sans-serif; }
-.animal-picker select { min-width: 190px; padding: 12px 38px 12px 14px; border: 1px solid var(--gold-dim); border-radius: 2px; color: var(--text-primary); background: #08283b; font: 600 16px 'Source Sans 3', sans-serif; }
+.discover-heading h1 { margin: 12px 0; color: var(--text-primary); font: 400 clamp(72px, 9vw, 128px) 'Libre Caslon Display', serif; letter-spacing: .06em; }
+.discover-heading > p:last-child { color: var(--text-primary); font: italic clamp(24px, 2.4vw, 32px)/1.45 'Cormorant Garamond', serif; }
+.animal-explorer { padding: clamp(28px, 5vw, 68px); border: 1px solid var(--gold-dim); border-radius: 6px; background: rgba(6, 29, 47, .82); text-align: center; box-shadow: 0 24px 80px rgba(0,0,0,.18); }
+.animal-picker { display: flex; justify-content: flex-end; align-items: center; gap: 12px; color: var(--text-primary); font: 600 18px 'Source Sans 3', sans-serif; }
+.animal-picker select { min-width: 220px; min-height: 60px; padding: 14px 42px 14px 18px; border: 1px solid var(--gold); border-radius: 3px; color: var(--text-primary); background: #08283b; font: 600 18px 'Source Sans 3', sans-serif; transition: box-shadow .3s ease, background .3s ease; }
+.animal-picker select:hover { background: #0b344a; box-shadow: 0 0 24px rgba(222,193,132,.16); }
 .animal-picker select:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-.animal-explorer h2 { margin: 20px 0 2px; color: var(--text-primary); font: 400 clamp(34px, 5vw, 52px) 'Libre Caslon Display', serif; }
-.animal-scientific { margin: 0 0 22px; color: var(--gold); font: italic 20px 'Cormorant Garamond', serif; }
-.animal-viewer-wrap { position: relative; width: 100%; height: clamp(320px, 55vw, 620px); overflow: hidden; border: 1px solid rgba(201,168,76,.25); background: radial-gradient(ellipse at center, #0d4355 0%, #062337 62%, #031522 100%); }
+.animal-explorer h2 { margin: 24px 0 2px; color: var(--text-primary); font: 400 clamp(48px, 5vw, 68px) 'Libre Caslon Display', serif; }
+.animal-scientific { margin: 0 0 28px; color: var(--text-muted); font: italic 26px 'Cormorant Garamond', serif; }
+.animal-viewer-wrap { position: relative; width: 100%; height: clamp(680px, 56vw, 880px); overflow: hidden; border: 1px solid var(--gold-dim); border-radius: 6px; background: radial-gradient(ellipse at 50% 40%, #12465a, #062336 75%); box-shadow: 0 24px 80px rgba(0,0,0,.18); }
 #animalViewer { width: 100%; height: 100%; --poster-color: transparent; }
 .animal-poster { display:grid; place-items:center; width:100%; height:100%; color:var(--text-muted); font: italic 20px 'Cormorant Garamond',serif; }
-.viewer-tip { position:absolute; top:12px; left:0; right:0; margin:0; color:var(--text-muted); font:600 12px 'Source Sans 3',sans-serif; letter-spacing:.08em; pointer-events:none; }
-.animal-description { max-width: 850px; margin: 28px auto 0; color: var(--text-primary); text-align: left; font: 20px/1.65 'Source Sans 3', sans-serif; }
-.model-notice { margin: 16px auto 0; color: #e5c67d; font: 14px 'Source Sans 3', sans-serif; }
+.viewer-tip { position:absolute; top:16px; left:0; right:0; margin:0; color:var(--text-muted); font:600 15px 'Source Sans 3',sans-serif; letter-spacing:.08em; pointer-events:none; }
+.animal-info { display: grid; gap: 24px; max-width: 1120px; margin: 36px auto 0; text-align: left; }
+.animal-info-section { padding: 24px 28px; border-left: 2px solid var(--gold-dim); background: rgba(3,19,33,.5); }
+.animal-info-section h3 { margin-bottom: 8px; color: var(--gold-light); font: 400 32px 'Libre Caslon Display',serif; }
+.animal-info-section p { color: var(--text-muted); font: 20px/1.8 'Source Sans 3',sans-serif; }
+.model-notice { margin: 16px auto 0; color: #e5c67d; font: 17px 'Source Sans 3', sans-serif; }
 .model-notice code { color: var(--text-primary); }
 .model-notice[hidden] { display: none; }
-.return-link { display: inline-block; margin-top: 28px; color: var(--gold); font: 600 14px 'Source Sans 3',sans-serif; letter-spacing:.08em; }
+.discover-footer { display: flex; justify-content: center; }
+.return-link { margin-top: 32px; transition: background .3s ease, color .3s ease, transform .3s ease, box-shadow .3s ease; }
+.return-link:hover { background: var(--gold-light); color: var(--deep-ocean); box-shadow: 0 8px 28px rgba(222,193,132,.2); transform: translateY(-2px); }
+.source-notes { display:flex; flex-wrap:wrap; justify-content:center; gap:10px 22px; margin:36px auto 0; color:var(--text-muted); font:14px 'Source Sans 3',sans-serif; }
+.source-notes a { text-decoration:underline; text-underline-offset:3px; }
+.source-notes a:hover { color:var(--gold-light); }
 .discover-more-btn { margin-top: 12px; }
 @media (max-width: 640px) {
-  .discover-page { width: min(100% - 24px, 1120px); padding-top: 92px; }
+  .discover-page { width: min(100% - 24px, 1440px); padding-top: 110px; }
+  .discover-heading h1 { font-size: clamp(56px, 14vw, 82px); }
+  .animal-explorer { padding: 20px 14px; }
   .animal-picker { flex-direction: column; align-items: stretch; text-align: left; }
   .animal-picker select { width: 100%; }
-  .animal-viewer-wrap { height: 70vh; min-height: 360px; max-height: 560px; }
-  .animal-description { font-size: 17px; }
+  .animal-viewer-wrap { height: clamp(500px, 75svh, 680px); }
+  .animal-info-section { padding: 20px 18px; }
+  .animal-info-section h3 { font-size: 28px; }
+  .animal-info-section p { font-size: 18px; }
+  .source-notes { align-items:center; flex-direction:column; text-align:center; }
 }
